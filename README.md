@@ -128,7 +128,7 @@ The application includes deterministic fallbacks, so supported learning paths ca
 ### 1. Clone the Repository
 
 ```powershell
-git clone https://github.com/srijay-2312/-PathFinder-AI.git
+git clone https://github.com/srijay-2312/PathFinder-AI.git
 cd PathFinder-AI
 ```
 
