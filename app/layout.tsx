@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://pathfinder-ai.bhageera-sj.chatgpt.site"),
+  metadataBase: new URL("http://localhost:5173"),
   title: "PathFinder AI",
   description: "A goal-aware learning journey that verifies mastery and unlocks one meaningful skill at a time.",
   openGraph: {

@@ -2,17 +2,17 @@
 
 PathFinder AI is an intelligent personalized learning-path platform that understands a learner's starting point, creates an explainable prerequisite-aware roadmap, verifies mastery through evidence, and unlocks one meaningful skill at a time.
 
-The primary learner experience is the React application at the repository root. It communicates with the Spring Boot backend through the same-origin `/api/backend/*` proxy.
+The primary learner experience is the React application at the repository root. It communicates with the Spring Boot backend through the same-origin `/api/backend/\\\*` proxy.
 
 ## Problem Statement
 
 Online learners have access to thousands of courses and resources, but they often struggle to determine:
 
-- What to learn first
-- Which prerequisite skills they are missing
-- Which resources are relevant to their career goal
-- Whether they have genuinely mastered a skill
-- What they should learn after completing the current skill
+* What to learn first
+* Which prerequisite skills they are missing
+* Which resources are relevant to their career goal
+* Whether they have genuinely mastered a skill
+* What they should learn after completing the current skill
 
 Traditional recommendation systems commonly provide disconnected course lists. They do not sufficiently consider the learner's existing knowledge, preferred learning style, available time, dependencies between skills, or verified progress.
 
@@ -31,36 +31,36 @@ Its central innovation is **Progressive Skill Unlocking**:
 
 ## Key Features
 
-- Secure registration and login using Spring Security, BCrypt, and JWT
-- Forgot-password and reset-password workflow with hashed, expiring, single-use tokens
-- Conversational natural-language goal discovery
-- Learner profiling for interests, objectives, experience, existing skills, completed courses, preferred learning style, pace, schedule, and timeline
-- Groq-powered skill-gap analysis and roadmap generation
-- Deterministic fallback roadmaps when Groq is unavailable
-- Ordered learning paths with prerequisites and milestones
-- Visible skill-gap analysis
-- Preservation of compatible existing and completed skills
-- Clickable skill and course workspaces
-- Detailed lessons, examples, practice tasks, projects, and authoritative resources
-- Skill-specific quizzes
-- Weighted evidence-based mastery calculation
-- Learner feedback controls for difficulty, relevance, practice, and explanations
-- Backend-enforced progression states
-- Context-aware AI assistant grounded in the learner's current roadmap
-- Progress, milestone, history, project, assessment, profile, and settings views
-- Responsive white-and-blue interface for desktop and mobile
-- Accessible labels, keyboard focus states, errors, empty states, and disabled controls
+* Secure registration and login using Spring Security, BCrypt, and JWT
+* Forgot-password and reset-password workflow with hashed, expiring, single-use tokens
+* Conversational natural-language goal discovery
+* Learner profiling for interests, objectives, experience, existing skills, completed courses, preferred learning style, pace, schedule, and timeline
+* Groq-powered skill-gap analysis and roadmap generation
+* Deterministic fallback roadmaps when Groq is unavailable
+* Ordered learning paths with prerequisites and milestones
+* Visible skill-gap analysis
+* Preservation of compatible existing and completed skills
+* Clickable skill and course workspaces
+* Detailed lessons, examples, practice tasks, projects, and authoritative resources
+* Skill-specific quizzes
+* Weighted evidence-based mastery calculation
+* Learner feedback controls for difficulty, relevance, practice, and explanations
+* Backend-enforced progression states
+* Context-aware AI assistant grounded in the learner's current roadmap
+* Progress, milestone, history, project, assessment, profile, and settings views
+* Responsive white-and-blue interface for desktop and mobile
+* Accessible labels, keyboard focus states, errors, empty states, and disabled controls
 
 ## Mastery Calculation
 
 PathFinder AI calculates skill mastery using four forms of evidence:
 
-| Evidence | Weight |
-|---|---:|
-| Learning content | 40% |
-| Practice | 20% |
-| Project | 20% |
-| Assessment | 20% |
+|Evidence|Weight|
+|-|-:|
+|Learning content|40%|
+|Practice|20%|
+|Project|20%|
+|Assessment|20%|
 
 A skill is completed when the combined mastery score reaches the configured completion threshold, which is 80% by default.
 
@@ -68,25 +68,25 @@ A skill is completed when the combined mastery score reaches the configured comp
 
 The backend controls the following stage states:
 
-- `LOCKED`
-- `AVAILABLE`
-- `IN_PROGRESS`
-- `COMPLETED`
-- `NEEDS_REVIEW`
-- `PREVIOUSLY_KNOWN`
+* `LOCKED`
+* `AVAILABLE`
+* `IN\\\_PROGRESS`
+* `COMPLETED`
+* `NEEDS\\\_REVIEW`
+* `PREVIOUSLY\\\_KNOWN`
 
 The AI may recommend and explain a roadmap, but it cannot directly mark a skill as complete or unlock another skill. These decisions are enforced deterministically by the backend.
 
 ## Technology Stack
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 19, Vinext, Vite, TypeScript, CSS |
-| Backend | Java, Spring Boot, Spring Web, Spring Data JPA, Spring Security |
-| Database | MySQL 8 |
-| Authentication | JWT and BCrypt |
-| AI integration | Groq OpenAI-compatible Chat Completions API |
-| Deployment support | Docker and Render |
+|Layer|Technology|
+|-|-|
+|Frontend|React 19, Vinext, Vite, TypeScript, CSS|
+|Backend|Java, Spring Boot, Spring Web, Spring Data JPA, Spring Security|
+|Database|MySQL 8|
+|Authentication|JWT and BCrypt|
+|AI integration|Groq OpenAI-compatible Chat Completions API|
+|Deployment support|Docker and Render|
 
 ## Project Structure
 
@@ -113,26 +113,28 @@ PathFinder-AI/
 
 Install the following software before running the project:
 
-- Java 17 or later
-- Maven 3.9 or later
-- Node.js 20 or later
-- npm
-- MySQL 8
-- Git
-- Groq API key for live AI responses
+* Java 17 or later
+* Maven 3.9 or later
+* Node.js 20 or later
+* npm
+* MySQL 8
+* Git
+* Groq API key for live AI responses
 
 The application includes deterministic fallbacks, so supported learning paths can still be demonstrated without a Groq API key.
 
 ## Local Setup
 
-### 1. Clone the Repository
+### 1\. Clone the Repository
 
 ```powershell
-git clone https://github.com/srijay-2312/PathFinder-AI.git
+git clone https://github.com/srijay-2312/-PathFinder-AI.git
 cd PathFinder-AI
 ```
 
-### 2. Create the MySQL Database
+Replace `YOUR\\\_USERNAME` with the GitHub username of the repository owner.
+
+### 2\. Create the MySQL Database
 
 Open MySQL:
 
@@ -143,36 +145,36 @@ mysql -u root -p
 Create the database and application user:
 
 ```sql
-CREATE DATABASE IF NOT EXISTS pathfinder_ai;
+CREATE DATABASE IF NOT EXISTS pathfinder\\\_ai;
 
 CREATE USER IF NOT EXISTS 'pathfinder'@'localhost'
-IDENTIFIED BY 'YOUR_MYSQL_PASSWORD';
+IDENTIFIED BY 'YOUR\\\_MYSQL\\\_PASSWORD';
 
-GRANT ALL PRIVILEGES ON pathfinder_ai.*
+GRANT ALL PRIVILEGES ON pathfinder\\\_ai.\\\*
 TO 'pathfinder'@'localhost';
 
 FLUSH PRIVILEGES;
 EXIT;
 ```
 
-Replace `YOUR_MYSQL_PASSWORD` with a strong local password. Do not commit it to GitHub.
+Replace `YOUR\\\_MYSQL\\\_PASSWORD` with a strong local password. Do not commit it to GitHub.
 
-### 3. Configure Environment Variables
+### 3\. Configure Environment Variables
 
 Open PowerShell in the project root:
 
 ```powershell
-$env:DB_URL='jdbc:mysql://localhost:3306/pathfinder_ai?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC'
-$env:DB_USERNAME='pathfinder'
-$env:DB_PASSWORD='YOUR_MYSQL_PASSWORD'
-$env:JWT_SECRET='replace-with-at-least-32-random-characters'
-$env:GROQ_API_KEY='YOUR_GROQ_API_KEY'
-$env:PATHFINDER_BACKEND_URL='http://localhost:8080'
+$env:DB\\\_URL='jdbc:mysql://localhost:3306/pathfinder\\\_ai?useSSL=false\\\&allowPublicKeyRetrieval=true\\\&serverTimezone=UTC'
+$env:DB\\\_USERNAME='pathfinder'
+$env:DB\\\_PASSWORD='YOUR\\\_MYSQL\\\_PASSWORD'
+$env:JWT\\\_SECRET='replace-with-at-least-32-random-characters'
+$env:GROQ\\\_API\\\_KEY='YOUR\\\_GROQ\\\_API\\\_KEY'
+$env:PATHFINDER\\\_BACKEND\\\_URL='http://localhost:8080'
 ```
 
 Use your actual local credentials. Never commit database passwords, JWT secrets, or API keys.
 
-### 4. Start the Backend
+### 4\. Start the Backend
 
 Open the first PowerShell window:
 
@@ -188,13 +190,13 @@ Tomcat started on port 8080
 Started PathFinderApplication
 ```
 
-### 5. Start the Frontend
+### 5\. Start the Frontend
 
 Open a second PowerShell window in the project root:
 
 ```powershell
 npm install
-$env:PATHFINDER_BACKEND_URL='http://localhost:8080'
+$env:PATHFINDER\\\_BACKEND\\\_URL='http://localhost:8080'
 npm run dev
 ```
 
@@ -248,25 +250,25 @@ The backend uses an `AiService` abstraction to keep the application independent 
 
 `GroqAiService`:
 
-- Interprets natural-language learning goals
-- Includes the complete learner profile in the prompt
-- Generates ordered structured roadmaps
-- Recommends lessons, projects, resources, and milestones
-- Explains why each skill is required
-- Answers learner questions using current roadmap context
-- Falls back safely when the provider is unavailable
+* Interprets natural-language learning goals
+* Includes the complete learner profile in the prompt
+* Generates ordered structured roadmaps
+* Recommends lessons, projects, resources, and milestones
+* Explains why each skill is required
+* Answers learner questions using current roadmap context
+* Falls back safely when the provider is unavailable
 
 AI output is used for recommendations and explanations. Evidence scoring, stage completion, and progressive unlocking are enforced by deterministic backend services.
 
 ## Security
 
-- Passwords are hashed using BCrypt.
-- Protected endpoints require JWT authentication.
-- Password-reset tokens are hashed, expiring, and single-use.
-- API keys and secrets are read from environment variables.
-- Real credentials must never be committed.
-- AI cannot directly change verified learner progress.
-- The source submission excludes environment files and generated build artifacts.
+* Passwords are hashed using BCrypt.
+* Protected endpoints require JWT authentication.
+* Password-reset tokens are hashed, expiring, and single-use.
+* API keys and secrets are read from environment variables.
+* Real credentials must never be committed.
+* AI cannot directly change verified learner progress.
+* The source submission excludes environment files and generated build artifacts.
 
 ## Deployment
 
@@ -278,29 +280,29 @@ For a production deployment:
 2. Provision a managed MySQL 8 database.
 3. Configure backend environment variables.
 4. Deploy the repository-root frontend.
-5. Set `PATHFINDER_BACKEND_URL` to the public backend HTTPS URL.
-6. Add the frontend domain to `CORS_ALLOWED_ORIGINS`.
-7. Set `FRONTEND_URL` to the deployed frontend address.
-8. Keep `APP_DEV_MODE=false`.
+5. Set `PATHFINDER\\\_BACKEND\\\_URL` to the public backend HTTPS URL.
+6. Add the frontend domain to `CORS\\\_ALLOWED\\\_ORIGINS`.
+7. Set `FRONTEND\\\_URL` to the deployed frontend address.
+8. Keep `APP\\\_DEV\\\_MODE=false`.
 
 Until a complete public backend and MySQL database are deployed, evaluators should use the local setup instructions above to run the fully functional application.
 
 ## Documentation
 
-- [Architecture](docs/ARCHITECTURE.md)
-- [API Documentation](docs/API.md)
-- [Requirements Coverage](docs/REQUIREMENTS_COVERAGE.md)
+* [Architecture](docs/ARCHITECTURE.md)
+* [API Documentation](docs/API.md)
+* [Requirements Coverage](docs/REQUIREMENTS_COVERAGE.md)
 
 ## Hackathon Judging Alignment
 
-| Criterion | Project Evidence |
-|---|---|
-| Problem understanding and solution design | Learner profiling, skill-gap analysis and prerequisite-aware progression |
-| Functionality and completeness | Authentication, onboarding, roadmap, courses, quizzes, projects, feedback and dashboard |
-| AI/ML implementation | Groq-assisted goal interpretation, structured recommendations and explainable assistance |
-| Innovation and creativity | Progressive Skill Unlocking and evidence-based mastery |
-| User experience | Responsive learner-focused interface with accessible controls |
-| Performance and code quality | Layered backend, normalized persistence, DTO validation, centralized errors and environment configuration |
+|Criterion|Project Evidence|
+|-|-|
+|Problem understanding and solution design|Learner profiling, skill-gap analysis and prerequisite-aware progression|
+|Functionality and completeness|Authentication, onboarding, roadmap, courses, quizzes, projects, feedback and dashboard|
+|AI/ML implementation|Groq-assisted goal interpretation, structured recommendations and explainable assistance|
+|Innovation and creativity|Progressive Skill Unlocking and evidence-based mastery|
+|User experience|Responsive learner-focused interface with accessible controls|
+|Performance and code quality|Layered backend, normalized persistence, DTO validation, centralized errors and environment configuration|
 
 ## Team
 
@@ -308,19 +310,20 @@ Until a complete public backend and MySQL database are deployed, evaluators shou
 
 ### Team Members
 
-- Srijay M
-- Sunthosh S
-- Shrisanth R
-- Yogesh P M
-- Vigas N K
+* Srijay M
+* Sunthosh S
+* Shrisanth R
+* Yogesh P M
+* Vigas N K
 
 ## Submission Notes
 
-- Dependency folders are excluded from the submission ZIP.
-- Compiled classes, executable JARs, caches, logs, and generated build output are excluded.
-- Evaluators should install dependencies and run the backend from source.
-- GitHub repository, demo-video URL, and final access information are supplied separately in the submission form.
+* Dependency folders are excluded from the submission ZIP.
+* Compiled classes, executable JARs, caches, logs, and generated build output are excluded.
+* Evaluators should install dependencies and run the backend from source.
+* GitHub repository, demo-video URL, and final access information are supplied separately in the submission form.
 
 ## License
 
 This project was developed by Team Qorvex for educational and hackathon purposes.
+
