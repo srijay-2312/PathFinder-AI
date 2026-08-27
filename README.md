@@ -128,11 +128,9 @@ The application includes deterministic fallbacks, so supported learning paths ca
 ### 1. Clone the Repository
 
 ```powershell
-git clone https://github.com/YOUR_USERNAME/PathFinder-AI.git
+git clone https://github.com/srijay-2312/-PathFinder-AI.git
 cd PathFinder-AI
 ```
-
-Replace `YOUR_USERNAME` with the GitHub username of the repository owner.
 
 ### 2. Create the MySQL Database
 
