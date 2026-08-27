@@ -1,0 +1,146 @@
+.public-nav nav button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.public-nav nav button:hover {
+  color: var(--blue);
+}
+
+.text-button {
+  border: 0;
+  background: transparent;
+  color: var(--navy);
+}
+
+.info-dialog {
+  position: fixed;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  width: min(620px, calc(100vw - 32px));
+  max-height: min(760px, calc(100vh - 32px));
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 28px 90px rgba(15, 35, 66, 0.24);
+  overflow: auto;
+}
+
+.info-dialog::backdrop {
+  background: rgba(15, 35, 66, 0.48);
+  backdrop-filter: blur(3px);
+}
+
+.info-dialog-card {
+  padding: 28px 30px 26px;
+}
+
+.info-dialog-card > header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.info-dialog-card > header span {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.info-dialog-card > header h2 {
+  margin: 8px 0 0;
+  font: 500 31px/1.12 Georgia, serif;
+  letter-spacing: -0.025em;
+  color: var(--navy);
+}
+
+.info-dialog-card > header > button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: #fff;
+  color: #64748b;
+  font-size: 23px;
+  line-height: 1;
+}
+
+.info-dialog-card > header > button:hover {
+  background: #f8fafc;
+  color: var(--navy);
+}
+
+.info-dialog-intro {
+  margin: 18px 0;
+  color: #64748b;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.info-dialog-card ol {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.info-dialog-card li {
+  display: grid;
+  grid-template-columns: 35px 1fr;
+  gap: 13px;
+  padding: 14px 0;
+  border-top: 1px solid #edf1f5;
+}
+
+.info-dialog-card li > span {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--pale);
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.info-dialog-card li h3 {
+  margin: 1px 0 5px;
+  color: #263a54;
+  font-size: 14px;
+}
+
+.info-dialog-card li p {
+  margin: 0;
+  color: #64748b;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.info-dialog-action {
+  display: flex;
+  margin: 20px 0 0 auto;
+  min-width: 96px;
+}
+
+@media (max-width: 560px) {
+  .info-dialog-card {
+    padding: 22px 20px 20px;
+  }
+
+  .info-dialog-card > header h2 {
+    font-size: 26px;
+  }
+}
