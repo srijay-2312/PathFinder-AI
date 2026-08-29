@@ -6,6 +6,7 @@ COPY package.json package-lock.json ./
 RUN npm ci
 
 COPY . .
+RUN chmod +x scripts/*.sh
 RUN npm run build
 
 ENV PORT=5173
