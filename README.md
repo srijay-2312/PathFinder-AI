@@ -219,6 +219,8 @@ mvn test
 npm run build
 ```
 
+Automated frontend unit tests are not yet included; the CI frontend job currently verifies that the production build completes. Backend unit tests are run separately with Maven.
+
 ### Focused Frontend Lint
 
 ```powershell
