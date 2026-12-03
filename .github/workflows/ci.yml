@@ -19,6 +19,8 @@ jobs:
           cache: npm
       - name: Install frontend dependencies
         run: npm ci
+      - name: Make project helper executable
+        run: chmod +x scripts/sites-env.sh
       - name: Run frontend build and rendering tests
         run: npm test
 
