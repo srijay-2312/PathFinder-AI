@@ -20,7 +20,7 @@ jobs:
       - name: Install frontend dependencies
         run: npm ci
       - name: Make project helper executable
-        run: chmod +x scripts/sites-env.sh
+        run: chmod +x scripts/sites-env.sh scripts/build-verified.sh
       - name: Run frontend build and rendering tests
         run: npm test
 
