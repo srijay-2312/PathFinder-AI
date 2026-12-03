@@ -21,7 +21,7 @@ jobs:
         run: npm ci
       - name: Make project helper executable
         run: chmod +x scripts/sites-env.sh scripts/build-verified.sh
-      - name: Run frontend build and rendering tests
+      - name: Run frontend production build
         run: npm test
 
   backend:
